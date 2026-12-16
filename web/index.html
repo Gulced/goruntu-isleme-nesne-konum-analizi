@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canlı Tezgâh · Nesne Konum Analizi</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <div><h1>Canlı Tezgâh</h1><p>Görüntü işleme ve nesne konum analizi · BMT317 Algoritmalar</p></div>
+  <nav>
+    <button data-tab="bant" class="active">1 · Üretim Bandı</button>
+    <button data-tab="oyun">2 · İnsan mı, Algoritma mı?</button>
+    <button data-tab="adim">3 · Adım Adım</button>
+    <button data-tab="yaris">4 · Yarış</button>
+    <button data-tab="serbest">5 · Dene</button>
+  </nav>
+</header>
+
+<main>
+<section id="bant" class="active">
+  <div class="stage">
+    <canvas id="bantCanvas" width="960" height="540"></canvas>
+    <div id="alarm" hidden>⚠ KRİTİK YAKINLIK</div>
+    <div class="controls">
+      <button id="play" class="primary">▶ Oynat</button>
+      <label>Eşik <input id="threshold" type="range" min="60" max="240" value="120"><b id="thresholdValue">120</b> px</label>
+      <label><input id="sound" type="checkbox"> Sesli uyarı</label>
+      <label class="file">Video / fotoğraf yükle<input id="upload" type="file" accept="video/*,image/*"></label>
+      <button id="defaultVideo">Varsayılan video</button>
+    </div>
+    <p class="note">Simülasyon görüntüsüdür; gerçek fabrika kaydı değildir. Mesafeler merkezler arasıdır (piksel).</p>
+  </div>
+  <aside>
+    <div class="stat"><span>Parça sayısı</span><b id="sCount">–</b></div>
+    <div class="stat"><span>En yakın mesafe</span><b id="sDistance">–</b></div>
+    <div class="stat"><span>Durum</span><b id="sStatus">–</b></div>
+    <div class="stat"><span>Dağılım alanı</span><b id="sArea">–</b></div>
+    <div class="stat"><span>Algoritma süresi (kare başına)</span><b id="sTime">–</b></div>
+    <div class="stat"><span>Kritik yakınlık olayı</span><b id="sEvents">0</b></div>
+    <ul class="legend"><li><i class="red"></i>En yakın çift (Böl ve Yönet)</li><li><i class="green"></i>Dışbükey sınır (Böl ve Yönet)</li><li><i class="blue"></i>Parça merkezi (görüntü momenti)</li></ul>
+  </aside>
+</section>
+
+<section id="oyun">
+  <div class="stage">
+    <canvas id="oyunCanvas" width="960" height="540"></canvas>
+    <div class="controls">
+      <button id="newRound" class="primary">Yeni tur</button>
+      <label>Nokta <select id="gameSize"><option>20</option><option selected>40</option><option>80</option></select></label>
+      <button id="giveUp">Cevabı göster</button>
+    </div>
+  </div>
+  <aside>
+    <p class="lead">Birbirine <b>en yakın iki noktayı</b> bul ve tıkla.</p>
+    <div class="stat"><span>Senin süren</span><b id="gTime">–</b></div>
+    <div class="stat"><span>Algoritmanın süresi</span><b id="gAlgo">–</b></div>
+    <div class="stat"><span>Skor (İnsan : Algoritma)</span><b id="gScore">0 : 0</b></div>
+    <p id="gResult" class="result"></p>
+  </aside>
+</section>
+
+<section id="adim">
+  <div class="stage">
+    <canvas id="adimCanvas" width="960" height="540"></canvas>
+    <div class="controls">
+      <select id="algorithm">
+        <option value="cift">En yakın çift · Böl ve Yönet</option>
+        <option value="sinir">Dışbükey sınır · Böl ve Yönet</option>
+        <option value="graham">Dışbükey sınır · Graham Scan</option>
+      </select>
+      <button id="stepNew">Yeni noktalar</button>
+      <button id="stepBack">◀ Geri</button>
+      <button id="stepNext" class="primary">İleri ▶</button>
+      <button id="stepAuto">Otomatik</button>
+    </div>
+  </div>
+  <aside>
+    <div class="stat"><span>Adım</span><b id="stepNumber">–</b></div>
+    <p id="explain" class="lead"></p>
+  </aside>
+</section>
+
+<section id="yaris">
+  <div class="stage">
+    <canvas id="yarisCanvas" width="960" height="540"></canvas>
+    <div class="controls">
+      <label>Nokta sayısı <select id="raceSize"><option>1000</option><option selected>3000</option><option>5000</option><option>8000</option></select></label>
+      <button id="raceStart" class="primary">Yarışı başlat</button>
+    </div>
+    <p class="note">Süreler bu bilgisayarda şu anda ölçülür; çubuklar gerçek süre oranıyla ilerler (ağır çekim).</p>
+  </div>
+  <aside>
+    <p id="raceResult" class="lead">Aynı noktalar, aynı problem, iki yöntem.</p>
+  </aside>
+</section>
+
+<section id="serbest">
+  <div class="stage">
+    <canvas id="serbestCanvas" width="960" height="540"></canvas>
+    <div class="controls">
+      <button id="random50">50 rastgele</button>
+      <button id="random500">500 rastgele</button>
+      <button id="circle">Çember</button>
+      <button id="cluster">Kümeler</button>
+      <button id="clear">Temizle</button>
+    </div>
+  </div>
+  <aside>
+    <p class="lead">Tuvale tıklayarak nokta ekle.</p>
+    <table id="methods"></table>
+    <p id="hullInfo" class="note"></p>
+  </aside>
+</section>
+</main>
+<video id="video" muted loop playsinline hidden></video>
+<script src="app.js"></script>
+</body>
+</html>
