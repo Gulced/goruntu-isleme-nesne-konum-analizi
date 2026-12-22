@@ -1,0 +1,2 @@
+python-docx ve python-pptx yalnızca bu klasördeki belge üreticileri içindir.
+Kurulum: pip install python-docx python-pptx

@@ -3,3 +3,6 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .DS_Store
+data/results/.mplconfig/
+docs_uret/rapor.py
+docs_uret/sade_kod.py

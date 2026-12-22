@@ -1,0 +1,41 @@
+{
+  "image_name": "uretim_kritik.png",
+  "image_dimensions": {
+    "width": 600,
+    "height": 400
+  },
+  "object_count": 4,
+  "centers": [
+    [
+      100,
+      100
+    ],
+    [
+      100,
+      260
+    ],
+    [
+      160,
+      100
+    ],
+    [
+      260,
+      260
+    ]
+  ],
+  "closest_pair": [
+    [
+      100,
+      100
+    ],
+    [
+      160,
+      100
+    ]
+  ],
+  "minimum_center_distance_px": 60.0,
+  "threshold_px": 100.0,
+  "proximity_status": "Kritik Yakınlık",
+  "convex_hull_area_px2": 17600.0,
+  "distribution_area_percentage": 7.333333333333333
+}

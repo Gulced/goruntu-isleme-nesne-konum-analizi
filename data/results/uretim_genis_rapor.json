@@ -1,0 +1,41 @@
+{
+  "image_name": "uretim_genis.png",
+  "image_dimensions": {
+    "width": 600,
+    "height": 400
+  },
+  "object_count": 4,
+  "centers": [
+    [
+      60,
+      60
+    ],
+    [
+      60,
+      340
+    ],
+    [
+      540,
+      60
+    ],
+    [
+      540,
+      340
+    ]
+  ],
+  "closest_pair": [
+    [
+      60,
+      60
+    ],
+    [
+      60,
+      340
+    ]
+  ],
+  "minimum_center_distance_px": 280.0,
+  "threshold_px": 100.0,
+  "proximity_status": "Normal",
+  "convex_hull_area_px2": 134400.0,
+  "distribution_area_percentage": 56.0
+}

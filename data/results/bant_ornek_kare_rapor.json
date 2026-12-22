@@ -1,0 +1,61 @@
+{
+  "image_name": "bant_ornek_kare.png",
+  "image_dimensions": {
+    "width": 960,
+    "height": 540
+  },
+  "object_count": 9,
+  "centers": [
+    [
+      17,
+      389
+    ],
+    [
+      21,
+      250
+    ],
+    [
+      180,
+      120
+    ],
+    [
+      210,
+      420
+    ],
+    [
+      360,
+      130
+    ],
+    [
+      490,
+      410
+    ],
+    [
+      620,
+      270
+    ],
+    [
+      790,
+      132
+    ],
+    [
+      800,
+      270
+    ]
+  ],
+  "closest_pair": [
+    [
+      790,
+      132
+    ],
+    [
+      800,
+      270
+    ]
+  ],
+  "minimum_center_distance_px": 138.36184445142382,
+  "threshold_px": 120.0,
+  "proximity_status": "Normal",
+  "convex_hull_area_px2": 190105.5,
+  "distribution_area_percentage": 36.671585648148145
+}
